@@ -249,6 +249,13 @@
   .exp-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.2rem; }
   .exp-tag { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--border-strong); padding: .2rem .6rem; }
 
+  .affiliate-experience { display: grid; grid-template-columns: 190px 1fr; padding-top: 2.5rem; }
+  .affiliate-copy { font-size: .9rem; color: rgba(244,239,230,.72); }
+  .affiliate-networks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; list-style: none; margin-top: 1.2rem; }
+  .affiliate-network, .tool-tile { display: grid; place-items: center; min-height: 5rem; padding: .75rem; background: #fff; border-radius: 4px; }
+  .affiliate-network img, .tool-tile img { display: block; width: min(100%, 9rem); height: 2.5rem; object-fit: contain; }
+  .affiliate-network img[src$="affiliate-awin.png"] { max-width: 5rem; }
+
   /* SKILLS */
   .skills { background: var(--charcoal); }
   .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3.5rem; }
@@ -259,11 +266,12 @@
   .skill-list li { font-size: .84rem; color: rgba(244,239,230,.58); font-weight: 300; display: flex; align-items: center; gap: .6rem; }
   .skill-list li::before { content:''; width:4px; height:4px; border-radius:50%; background:var(--gold); flex-shrink:0; opacity:.65; }
 
-  .tools-strip { display: grid; grid-template-columns: repeat(auto-fit,minmax(110px,1fr)); gap: 1px; background: var(--border); margin-top: 3.5rem; }
-  .tool-tile { background: var(--charcoal); padding: 1.6rem 1rem; text-align: center; transition: background .2s; }
-  .tool-tile:hover { background: rgba(200,164,90,.05); }
-  .tool-icon { font-size: 1.6rem; margin-bottom: .5rem; display: block; }
-  .tool-name { font-size: .7rem; color: rgba(244,239,230,.43); text-transform: uppercase; letter-spacing: .1em; }
+  .tools-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .65rem; list-style: none; margin-top: 3.5rem; }
+  .tool-tile { align-content: center; gap: .6rem; min-height: 6rem; text-align: center; }
+  .tool-name { font-size: .68rem; font-weight: 600; color: #4b453d; text-transform: uppercase; letter-spacing: .06em; line-height: 1.4; }
+  @media(max-width:1100px){
+    .tools-strip { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+  }
 
   /* EDUCATION */
   .education { background: var(--dark); }
@@ -335,13 +343,22 @@
     .hero-main { grid-template-columns: 1fr; gap: 2.5rem; }
     .hero-photo-wrap { width: 200px; margin: 0 auto; order: -1; }
     .cert-row { grid-template-columns:1fr; }
-    .exp-item { grid-template-columns:1fr; }
+    .exp-item,.affiliate-experience { grid-template-columns:1fr; }
     .exp-left { margin-bottom:.5rem; }
     footer { flex-direction:column; gap:1rem; text-align:center; }
     .scroll-cue { display:none; }
     #cursor,#cursor-ring { display:none; }
     body { cursor:auto; }
     a,button { cursor:pointer; }
+  }
+  @media(max-width:700px){
+    .tools-strip { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  }
+  @media(max-width:600px){
+    .affiliate-networks { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  }
+  @media(max-width:460px){
+    .tools-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
   }
 </style>
 </head>
@@ -439,7 +456,7 @@
   <h2 class="stitle reveal d1">Who is <span class="it">Jayanth?</span></h2>
   <div class="about-grid">
     <div class="about-text reveal d2">
-      <p>I'm a <strong>Platform Analyst &amp; Ecommerce Specialist</strong> based in Hyderabad with hands-on experience managing large-scale product catalogs, marketplace operations, and retail media campaigns across global channels.</p>
+      <p>I'm a <strong>Platform Analyst &amp; Ecommerce Specialist</strong> based in Hyderabad with hands-on experience in large-scale catalog management, marketplace operations, retail media, and <strong>affiliate marketing</strong>.</p>
       <p>Currently at <strong>VidaXL</strong>, I manage 70,000+ products across Japan, EU, UK, Australia, UAE, USA, and Canada — collaborating with content, automation, and channel integration teams to ensure every listing is accurate, compliant, and optimized.</p>
       <p>Before that, I optimized ad performance at <strong>Aaron's Ecommerce Wala</strong> — consistently hitting a 10% ACOS target across Amazon, Walmart &amp; eBay — and gained FBA &amp; international marketplace experience at <strong>Elite Décor</strong> and <strong>Amazon</strong> directly.</p>
       <div style="margin-top:1rem;">
@@ -577,6 +594,21 @@
     </div>
 
   </div>
+  <div class="affiliate-experience" id="affiliate-marketing">
+    <div class="exp-left">
+      <p class="exp-period">Affiliate Networks</p>
+    </div>
+    <div>
+      <h3 class="exp-role">Affiliate Marketing</h3>
+      <p class="affiliate-copy">Hands-on experience across four affiliate marketing platforms.</p>
+      <ul class="affiliate-networks" role="list" aria-label="Affiliate platforms">
+        <li class="affiliate-network"><img src="assets/affiliate-awin.png" alt="Awin" loading="lazy"></li>
+        <li class="affiliate-network"><img src="assets/affiliate-impact.svg" alt="impact.com" loading="lazy"></li>
+        <li class="affiliate-network"><img src="assets/affiliate-rakuten.svg" alt="Rakuten Advertising" loading="lazy"></li>
+        <li class="affiliate-network"><img src="assets/affiliate-cj.svg" alt="CJ Affiliate" loading="lazy"></li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <!-- SKILLS -->
@@ -651,20 +683,20 @@
       </ul>
     </div>
   </div>
-  <div class="tools-strip reveal">
-    <div class="tool-tile"><span class="tool-icon">📦</span><div class="tool-name">Amazon</div></div>
-    <div class="tool-tile"><span class="tool-icon">🏪</span><div class="tool-name">Walmart</div></div>
-    <div class="tool-tile"><span class="tool-icon">🔨</span><div class="tool-name">eBay</div></div>
-    <div class="tool-tile"><span class="tool-icon">🌙</span><div class="tool-name">Noon</div></div>
-    <div class="tool-tile"><span class="tool-icon">🧬</span><div class="tool-name">Salsify</div></div>
-    <div class="tool-tile"><span class="tool-icon">🚀</span><div class="tool-name">Helium 10</div></div>
-    <div class="tool-tile"><span class="tool-icon">🌊</span><div class="tool-name">Flywheel</div></div>
-    <div class="tool-tile"><span class="tool-icon">📉</span><div class="tool-name">SEMrush</div></div>
-    <div class="tool-tile"><span class="tool-icon">📊</span><div class="tool-name">Google Analytics</div></div>
-    <div class="tool-tile"><span class="tool-icon">🗂️</span><div class="tool-name">ClickUp</div></div>
-    <div class="tool-tile"><span class="tool-icon">✅</span><div class="tool-name">Asana</div></div>
-    <div class="tool-tile"><span class="tool-icon">💬</span><div class="tool-name">Zendesk</div></div>
-  </div>
+  <ul class="tools-strip reveal" role="list" aria-label="Tools and platforms">
+    <li class="tool-tile"><img src="assets/tools/amazon.png" alt="" loading="lazy"><span class="tool-name">Amazon</span></li>
+    <li class="tool-tile"><img src="assets/tools/walmart.png" alt="" loading="lazy"><span class="tool-name">Walmart</span></li>
+    <li class="tool-tile"><img src="assets/tools/ebay.png" alt="" loading="lazy"><span class="tool-name">eBay</span></li>
+    <li class="tool-tile"><img src="assets/tools/noon.png" alt="" loading="lazy"><span class="tool-name">Noon</span></li>
+    <li class="tool-tile"><img src="assets/tools/salsify.png" alt="" loading="lazy"><span class="tool-name">Salsify</span></li>
+    <li class="tool-tile"><img src="assets/tools/helium-10.png" alt="" loading="lazy"><span class="tool-name">Helium 10</span></li>
+    <li class="tool-tile"><img src="assets/tools/flywheel.png" alt="" loading="lazy"><span class="tool-name">Flywheel</span></li>
+    <li class="tool-tile"><img src="assets/tools/semrush.png" alt="" loading="lazy"><span class="tool-name">Semrush</span></li>
+    <li class="tool-tile"><img src="assets/tools/google-analytics.png" alt="" loading="lazy"><span class="tool-name">Google Analytics</span></li>
+    <li class="tool-tile"><img src="assets/tools/clickup.png" alt="" loading="lazy"><span class="tool-name">ClickUp</span></li>
+    <li class="tool-tile"><img src="assets/tools/asana.png" alt="" loading="lazy"><span class="tool-name">Asana</span></li>
+    <li class="tool-tile"><img src="assets/tools/zendesk.png" alt="" loading="lazy"><span class="tool-name">Zendesk</span></li>
+  </ul>
 </section>
 
 <!-- EDUCATION -->
